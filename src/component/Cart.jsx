@@ -1,10 +1,12 @@
 import React from 'react';
 import Item from './Item';
+import { toast } from 'react-toastify';
 
 const Cart = ({ cart, setCart }) => {
     const totalPrice = cart.reduce((sum, item) => sum + item.price, 0)
     const handlePayment = () => {
         setCart([])
+        toast.success("Payment Successful");
     }
     return (
         <div className='py-15 container mx-auto'>

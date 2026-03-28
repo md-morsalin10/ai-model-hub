@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { toast } from 'react-toastify';
 
 const Model = ({ model,cart, setCart }) => {
     // console.log(model);
@@ -6,6 +7,7 @@ const Model = ({ model,cart, setCart }) => {
     const handleSubBtn = () => {
         setIsSubscribe(true)
         setCart([...cart, model])
+        toast.success(`${model.title} is added your cart`);
     }
     return (
         <div className="group shadow-lg rounded-2xl border overflow-hidden h-full border-zinc-300 flex flex-col transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 cursor-pointer bg-white">

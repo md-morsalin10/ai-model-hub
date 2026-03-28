@@ -6,6 +6,7 @@ import Footer from './component/Footer'
 import Models from './component/Models'
 import NavBar from './component/Navbar'
 import Tab from './component/Tab'
+import { ToastContainer } from 'react-toastify'
 
 const modelsPromise = fetch('/data.json').then(res=> res.json());
 
@@ -24,6 +25,7 @@ function App() {
       {active === 'model' && <Models cart={cart} setCart={setCart} modelsPromise={modelsPromise}></Models>}
       {active === 'cart' && <Cart cart={cart} setCart={setCart}></Cart>}
       <Footer></Footer>
+      <ToastContainer />
     </>
   )
 }

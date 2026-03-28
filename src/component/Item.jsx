@@ -1,10 +1,12 @@
 import React from 'react';
 import { MdDeleteForever } from 'react-icons/md';
+import { toast } from 'react-toastify';
 
 const Item = ({ item,setCart,cart }) => {
     const handleDeletedBtn =(item)=>{
         const filterItem = cart.filter((cart)=> cart.title !== item.title);
         setCart(filterItem)
+        toast.error(`${item.title} is Deleted`);
     }
     return (
         <div className='flex justify-between items-center border-2  p-5 hover:border-pink-500 rounded-2xl bg-base-200 my-5'>
